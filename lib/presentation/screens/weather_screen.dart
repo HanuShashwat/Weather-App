@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:weather_app/elements/secret.dart';
-import 'additional_info_item.dart';
-import 'hourly_forecast_item.dart';
 import 'package:http/http.dart' as http;
+import '../../secret.dart';
+import '../widgets/additional_info_item.dart';
+import '../widgets/hourly_forecast_item.dart';
 
 class WeatherScreen extends StatefulWidget {
   const WeatherScreen({super.key});
@@ -20,18 +20,18 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   Future<Map<String, dynamic>>getCurrentWeather() async {
     try {
-      String cityName = 'Bihar';
+      String cityName = 'chapra';
       String countryCode = 'in';
       final res = await http.get(
         Uri.parse(
-          'https://api.openweathermap.org/data/2.5/forecast?q=$cityName,$countryCode&APPID=$openWeatherAPIKey',
+          'https://api.openweathermap.org/data/2.5/forecast?q=$cityName,$countryCode&appid=$openWeatherAPIKey',
         ),
       );
 
       final data = jsonDecode(res.body);
 
       if(data['cod'] != '200') {
-        throw 'An unexpected error occurred';
+        throw data['message'];
       }
 
       return data;
